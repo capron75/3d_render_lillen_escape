@@ -1,0 +1,56 @@
+# Lillen Escape
+
+Kort animerad film (10 s) i Blender: katten Lillen (hon) rymmer ut genom fönstret, jagar en fågel och ler mot kameran.
+
+## Så jobbar vi
+- Svara på svenska. Användaren är nybörjare i Blender och vill lära sig.
+- Ett steg i taget: gör, förklara enkelt (gärna "Prova själv"), vänta på OK före nästa steg.
+- Fråga före nedladdningar. Använd helst CC0-material.
+- Spara större ändringar som en ny version (`v8`, `v9` …). Skriv inte över äldre versioner eller utkast.
+
+## Filer
+- `lillen_escape_v7.blend`: senaste scenen, med ljud. `v6` = miljö utan ljud, `v5` = före miljön.
+- `lillen_escape_utkast4.mp4`: senaste filmen (960×540, 24 fps, med ljud).
+- `texturer/`, `ljud/`: används av scenen med relativa sökvägar, flytta dem inte. Från Poly Haven och BigSoundBank (CC0). Tapeten är egen.
+- `skript/`: hjälpskript för rendering, se nedan.
+
+## Verktyg
+- Blender 5.3 styrs via MCP-tillägget (localhost:9876). Blender måste vara öppet.
+- `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` för rendering i bakgrunden. ffmpeg finns inte, använd Blender.
+
+## Scenen
+- 240 frames, 24 fps, EEVEE. x = höger, y = utåt genom fönstret, z = upp. Brädan z 0.92, gräset z -0.58. Katten tittar mot lokala -Y.
+- `Katt` (tom förälder) flyttar hela katten. `Katt_huvudkontroll` styr huvudet, `Katt_skelett` benen (IK, `styr_*` = tassarna).
+- `Fonster` (tomt objekt vid gångjärnen) öppnar fönstret. `Fagel` är fågelns förälder.
+- Kameror byts av markörer i tidslinjen: `Kamera_1_inne` 1–73, `Kamera_2_tass` 74–121, `Kamera_3_ute` 122–240 (följer `Kamera_3_mal`).
+- `Himmel_syns` (HDRI) är bara det man ser. Ljuset kommer från `Himmel_ljus`, `Sol` och `Varm_lampa`.
+
+| Frame | Händelse |
+|---|---|
+| 1–48 | Sitter, får syn på fågeln |
+| 48–77 | Reser sig, går till springan |
+| 77–120 | Puttar upp fönstret (82, 94, 105), pressar sig ut |
+| 120–144 | Hoppar, fågeln lyfter |
+| 144–165 | Landar |
+| 168–240 | Tittar efter fågeln, vänder sig, ler |
+
+Ljud (videoredigeraren): fåglar 1–240, gnissel 83/95/106, vingslag 122, duns 144, mjau 204–239.
+
+## Fallgropar
+- `Grasstran_*` ska ha skuggor avstängda (`visible_shadow = False`), annars fylls skuggbufferten och renderingen kraschar.
+- Rendera med en process i taget: två samtidigt kraschade.
+- Blender 5: fcurves nås via `action.layers[].strips[].channelbags[].fcurves`.
+- Markörernas kameror går före `scene.camera` vid rendering.
+
+## Rendera ett utkast
+Skripten använder aktuell mapp, så kör dem från en tillfällig mapp med en undermapp `bilder3`:
+1. `blender -b <kopia av scenen>.blend -P del.py -- 1 120`, sedan `-- 121 240` (bilder; hoppar över de som redan finns, så töm `bilder3` om scenen ändrats)
+2. `blender -b lillen_escape_v7.blend -P mix.py` (ljudmix `mix4.wav`)
+3. `blender -b --factory-startup -P ihop4.py` (MP4; byt utkastnumret i skriptet först)
+
+## Idéer kvar
+- Få användarens OK på ljudet (det är mätt, men Claude kan inte höra det).
+- Byta mjauet mot en inspelning av riktiga Lillen.
+- Ungefär en sekund längre slut på leendet; låta munnen röra sig vid mjauet.
+- Mjukare rygg (kroppen är stel), tassar som glider mindre när hon vänder sig.
+- Slutlig rendering i Full HD.
