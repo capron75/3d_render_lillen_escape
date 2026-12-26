@@ -7,7 +7,7 @@ r.resolution_x,r.resolution_y,r.resolution_percentage=960,540,100; r.fps=24; s.f
 i=r.image_settings
 if hasattr(i,'media_type'): i.media_type='VIDEO'
 i.file_format='FFMPEG'; r.ffmpeg.format='MPEG4'; r.ffmpeg.codec='H264'; r.ffmpeg.constant_rate_factor='HIGH'
-o=r'C:\Users\marti\learn\3d_render_lillen_escape\lillen_escape_utkast4.mp4'; assert not os.path.exists(o); r.filepath=o
+o=os.path.abspath('lillen_escape.mp4'); r.filepath=o
 st.new_sound('ljud',os.path.abspath('mix4.wav'),2,1); r.ffmpeg.audio_codec='AAC'; r.ffmpeg.audio_bitrate=192; r.ffmpeg.audio_channels='STEREO'; bpy.ops.render.render(animation=True)
 import aud,numpy as np
 a=aud.Sound(o).data(); print('FILM ljud',a.shape,round(float(np.abs(a).max()),3))

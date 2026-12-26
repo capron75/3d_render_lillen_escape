@@ -6,11 +6,13 @@ Kort animerad film (10 s) i Blender: katten Lillen (hon) rymmer ut genom fönstr
 - Svara på svenska. Användaren är nybörjare i Blender och vill lära sig.
 - Ett steg i taget: gör, förklara enkelt (gärna "Prova själv"), vänta på OK före nästa steg.
 - Fråga före nedladdningar. Använd helst CC0-material.
-- Spara större ändringar som en ny version (`v8`, `v9` …). Skriv inte över äldre versioner eller utkast.
+- En enda scenfil och en enda film: spara över dem. Versionerna finns i git, så skapa inga `v8`-filer. Committa läget före större ändringar.
+- Committa och pusha när användaren ber om det. Repot är publikt.
 
 ## Filer
-- `lillen_escape_v7.blend`: senaste scenen, med ljud. `v6` = miljö utan ljud, `v5` = före miljön.
-- `lillen_escape_utkast4.mp4`: senaste filmen (960×540, 24 fps, med ljud).
+- `lillen_escape.blend`: scenen, med ljud.
+- `lillen_escape.mp4`: senaste filmen (960×540, 24 fps, med ljud).
+- Äldre versioner (`v1`, `v5` före miljön, `v6` före ljudet, `v7`, utkast 1–4) finns i commit `da7aaff`. Hämta till exempel med `git restore --source=da7aaff -- lillen_escape_v6.blend`.
 - `texturer/`, `ljud/`: används av scenen med relativa sökvägar, flytta dem inte. Från Poly Haven och BigSoundBank (CC0). Tapeten är egen.
 - `skript/`: hjälpskript för rendering, se nedan.
 
@@ -45,8 +47,8 @@ Ljud (videoredigeraren): fåglar 1–240, gnissel 83/95/106, vingslag 122, duns 
 ## Rendera ett utkast
 Skripten använder aktuell mapp, så kör dem från en tillfällig mapp med en undermapp `bilder3`:
 1. `blender -b <kopia av scenen>.blend -P del.py -- 1 120`, sedan `-- 121 240` (bilder; hoppar över de som redan finns, så töm `bilder3` om scenen ändrats)
-2. `blender -b lillen_escape_v7.blend -P mix.py` (ljudmix `mix4.wav`)
-3. `blender -b --factory-startup -P ihop4.py` (MP4; byt utkastnumret i skriptet först)
+2. `blender -b <kopia av scenen>.blend -P mix.py` (ljudmix `mix4.wav`)
+3. `blender -b --factory-startup -P ihop.py` (ger `lillen_escape.mp4` i aktuell mapp; kontrollera den och kopiera sedan till projektmappen)
 
 ## Idéer kvar
 - Få användarens OK på ljudet (det är mätt, men Claude kan inte höra det).
