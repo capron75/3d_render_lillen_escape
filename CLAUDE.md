@@ -11,7 +11,8 @@ Kort animerad film (drygt 13 s) i Blender: katten Lillen (hon) rymmer ut genom f
 
 ## Filer
 - `lillen_escape.blend`: scenen, med ljud.
-- `lillen_escape.mp4`: senaste filmen (960×540, 24 fps, med ljud).
+- `lillen_escape.mp4`: senaste utkastet (960×540, 24 fps, med ljud).
+- `lillen_escape_slut.mp4`: slutvideon i Full HD (1920×1080, 32 samples).
 - Äldre versioner (`v1`, `v5` före miljön, `v6` före ljudet, `v7`, utkast 1–4) finns i commit `da7aaff`. Hämta till exempel med `git restore --source=da7aaff -- lillen_escape_v6.blend`.
 - `texturer/`, `ljud/`: används av scenen med relativa sökvägar, flytta dem inte. Från Poly Haven och BigSoundBank (CC0). Tapeten är egen.
 - `skript/`: hjälpskript för rendering, se nedan.
@@ -25,6 +26,9 @@ Kort animerad film (drygt 13 s) i Blender: katten Lillen (hon) rymmer ut genom f
 - `Katt` (tom förälder) flyttar hela katten. `Katt_huvudkontroll` styr huvudet, `Katt_skelett` benen (IK, `styr_*` = tassarna).
 - `Fonster` (tomt objekt vid gångjärnen) öppnar fönstret. `Fagel` är fågelns förälder.
 - Kameror byts av markörer i tidslinjen: `Kamera_1_inne` 1–73, `Kamera_2_tass` 74–121, `Kamera_3_ute` 122–320 (följer `Kamera_3_mal`).
+- Samlingen `Hus` (väggar, tak, fasad, möbler, tavla) byggs av `skript/hus.py`. Skriptet tar bort och bygger om hela samlingen, så handgjorda ändringar i den försvinner om det körs.
+- `Kamera_1_inne` står inne i rummet, så väggarna skymmer den inte. Fågeln måste synas genom fönstret från den.
+- Ögonen: materialet `Katt_ogon_grona`. Användaren vill ha dem tydligt gröna.
 - `Himmel_syns` (HDRI) är bara det man ser. Ljuset kommer från `Himmel_ljus`, `Sol` och `Varm_lampa`.
 
 | Frame | Händelse |
@@ -56,8 +60,9 @@ Skripten använder aktuell mapp, så kör dem från en tillfällig mapp med en u
 2. `blender -b <kopia av scenen>.blend -P mix.py` (ljudmix `mix4.wav`)
 3. `blender -b --factory-startup -P ihop.py` (ger `lillen_escape.mp4` i aktuell mapp; kontrollera den och kopiera sedan till projektmappen)
 
+Full HD: ändra i kopior av `del.py` och `ihop.py` till 1920×1080 och 32 samples. Cirka 3 s per bild, så kör i bakgrunden.
+
 ## Idéer kvar
 - Få användarens OK på ljudet (det är mätt, men Claude kan inte höra det).
 - Byta mjauet mot en inspelning av riktiga Lillen.
 - Mjukare rygg (kroppen är stel), tassar som glider mindre när hon vänder sig.
-- Slutlig rendering i Full HD.
